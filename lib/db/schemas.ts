@@ -1,8 +1,20 @@
-import { int, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
+import { int, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const usersTable = sqliteTable("users_table", {
+export const timestamps = {
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+        .notNull()
+        .default(sql`(unixepoch('subsecond') * 1000)`),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+        .notNull()
+        .default(sql`(unixepoch('subsecond') * 1000)`)
+        .$onUpdate(() => new Date()),
+};
+
+export const usersTable = sqliteTable("users", {
     id: int().primaryKey({ autoIncrement: true }),
     name: text().notNull(),
-    age: int().notNull(),
     email: text().notNull().unique(),
+    passwordHash: text("password_hash").notNull(),
+    ...timestamps
 });
