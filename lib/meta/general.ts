@@ -6,6 +6,6 @@ export const generalMetadata: Metadata = {
         template: "%s | YooSpace",
     },
     description: "Welcome to YooSpace.",
-    keywords: ["Next.js", "React", "Web Development"],
+    keywords: ["Local Chat", "Task Board", "YooSpace"],
     authors: [{ name: "YooSpace Development Team" }],
 };
