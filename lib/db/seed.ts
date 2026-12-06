@@ -4,7 +4,9 @@ import { usersTable } from './schemas';
 
 async function main() {
     const admin: typeof usersTable.$inferInsert = {
-        name: 'Admin',
+        login: 'admin',
+        displayName: 'Admin',
+        role: 'admin',
         email: process.env.ADMIN_EMAIL!,
         passwordHash: process.env.ADMIN_PASSWORD!
     };
