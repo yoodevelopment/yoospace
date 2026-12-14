@@ -9,3 +9,8 @@ export type AuthFormState = {
   success: boolean;
   message: string;
 };
+
+export const initialState: AuthFormState = {
+  success: false,
+  message: "",
+};

@@ -4,11 +4,11 @@ import "./globals.css";
 
 import { generalMetadata } from "@/lib/meta/general";
 import { cn } from "@/lib/utils";
+import { Suspense } from "react";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = generalMetadata;
-
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,11 +22,20 @@ const geistMono = Geist_Mono({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
+    <Suspense fallback={<p>Loading...</p>}>
+      <html
+        lang="en"
+        className={cn(
+          "h-full",
+          "antialiased",
+          geistSans.variable,
+          geistMono.variable,
+          "font-sans",
+          inter.variable,
+        )}
+      >
+        <body className="min-h-full flex flex-col">{children}</body>
+      </html>
+    </Suspense>
   );
 }

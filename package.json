@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx ./lib/db/seed.ts"
+    "seed": "tsx ./lib/db/seed.ts",
+    "gen:secret": "node -e \"console.log('SESSION_PASSWORD=' + require('node:crypto').randomBytes(64).toString('hex'))\" >> .env"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -16,6 +17,7 @@
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^1.0.0-rc.6",
+    "iron-session": "^9.1.1",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "react": "19.3.1",

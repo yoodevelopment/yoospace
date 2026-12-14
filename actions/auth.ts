@@ -3,7 +3,9 @@
 import db from "@/lib/db";
 import { usersTable } from "@/lib/db/schemas";
 import { AuthFormState, LoginSchema } from "@/lib/definitions";
+import { getSession } from "@/lib/session";
 import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
 
 export async function login(
   formSate: AuthFormState,
@@ -44,8 +46,28 @@ export async function login(
     };
   }
 
+  // todo: compare password
+
+  const session = await getSession();
+
+  session.user = {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+  };
+
+  await session.save();
+
   return {
     success: true,
     message: "Logged in.",
   };
+}
+
+export async function logout() {
+  const session = await getSession();
+
+  session.destroy();
+
+  redirect("/login");
 }

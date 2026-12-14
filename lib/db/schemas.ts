@@ -55,3 +55,12 @@ export const taskCommentsTable = sqliteTable("task_comments", {
   body: text().notNull(),
   ...timestamps,
 });
+
+export const sessionsTable = sqliteTable("sessions", {
+  id: int().primaryKey({ autoIncrement: true }),
+  userId: int("user_id")
+    .notNull()
+    .references(() => usersTable.id),
+  expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
+  ...timestamps,
+});
