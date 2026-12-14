@@ -21,6 +21,7 @@ export const usersTable = sqliteTable(
   "users",
   {
     id: int().primaryKey({ autoIncrement: true }),
+    login: text().notNull().unique(),
     passwordHash: text("password_hash").notNull(),
     email: text().notNull().unique(),
     displayName: text("display_name").notNull(),
@@ -37,8 +38,8 @@ export const tasksTable = sqliteTable("tasks", {
   description: text(),
   authorId: int("author_id")
     .notNull()
-    .references(() => usersTable.id),
-  assigneeId: int("assignee_id").references(() => usersTable.id),
+    .references(() => usersTable.id, {onDelete: "restrict"}),
+  assigneeId: int("assignee_id").references(() => usersTable.id, {onDelete: "set null"}),
   dueDate: integer("due_date", { mode: "timestamp_ms" }),
   position: int().notNull(),
   ...timestamps,
@@ -48,11 +49,11 @@ export const taskCommentsTable = sqliteTable("task_comments", {
   id: int().primaryKey({ autoIncrement: true }),
   taskId: int("task_id")
     .notNull()
-    .references(() => tasksTable.id),
+    .references(() => tasksTable.id, {onDelete: "cascade"}),
   authorId: int("author_id")
     .notNull()
-    .references(() => usersTable.id),
-  body: text().notNull(),
+    .references(() => usersTable.id, {onDelete: "restrict"}),
+content: text().notNull(),
   ...timestamps,
 });
 
