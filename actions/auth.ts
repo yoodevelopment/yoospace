@@ -5,6 +5,7 @@ import { usersTable } from "@/lib/db/schemas";
 import { AuthFormState, LoginSchema } from "@/lib/definitions";
 import { getSession } from "@/lib/session";
 import { eq } from "drizzle-orm";
+import argon2 from "argon2";
 import { redirect } from "next/navigation";
 
 export async function login(
@@ -46,7 +47,17 @@ export async function login(
     };
   }
 
-  // todo: compare password
+  const correct = await argon2.verify(
+    user.passwordHash,
+    validated.data.password,
+  );
+
+  if (!correct) {
+    return {
+      success: false,
+      message: "Invalid email or password.",
+    };
+  }
 
   const session = await getSession();
 
